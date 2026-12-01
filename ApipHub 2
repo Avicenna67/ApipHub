@@ -1,4 +1,4 @@
--- ApipHub v3.2: v3.1 + Wallbang (tembak tembus tembok) + Robux Config (visual)
+-- ApipHub v3.3: UI baru (sidebar) + Wallbang + Robux Config (visual)
 local function main()
 local env = (getgenv and getgenv()) or _G
 if env.ApipHubClose then pcall(env.ApipHubClose) end
@@ -288,57 +288,85 @@ local aimCircle = new("Frame", {AnchorPoint = Vector2.new(0.5,0.5), Position = U
 new("UICorner", {CornerRadius = UDim.new(1,0)}, aimCircle)
 reg(new("UIStroke", {Thickness = 1.5}, aimCircle), "Color", "ACC")
 
-local W, H, TITLE_H = 540, 290, 40
+local W, H, TITLE_H, SIDE_W = 640, 344, 46, 156
 local main = new("Frame", {Size = UDim2.new(0,W,0,H), Position = UDim2.new(0.5,-W/2,0.5,-H/2), BorderSizePixel = 0, Active = true}, gui)
 paint(main, {BackgroundColor3 = "BG"})
-round(main, 12, "ACC", 1.5)
+round(main, 14, "ACC", 1.5)
 
 local title = new("Frame", {Size = UDim2.new(1,0,0,TITLE_H), BorderSizePixel = 0}, main)
 paint(title, {BackgroundColor3 = "PNL"})
-round(title, 12)
-text(title, F1 .. "  APIP HUB", 16, UDim2.new(0,14,0,0), UDim2.new(1,-90,1,0), "ACC", Enum.Font.GothamBold)
+round(title, 14)
+-- logo
+local logo = new("Frame", {Size = UDim2.new(0,32,0,32), Position = UDim2.new(0,10,0.5,-16), BorderSizePixel = 0}, title)
+paint(logo, {BackgroundColor3 = "ACC"})
+round(logo, 8)
+text(logo, F1, 20, UDim2.new(0,0,0,0), UDim2.new(1,0,1,0), "BG", Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+text(title, "ApipHub", 15, UDim2.new(0,50,0,5), UDim2.new(0,90,0,20), "TXT", Enum.Font.GothamBold)
+local ver = new("Frame", {Size = UDim2.new(0,38,0,16), Position = UDim2.new(0,112,0,7), BorderSizePixel = 0}, title)
+paint(ver, {BackgroundColor3 = "ACC"})
+round(ver, 8)
+text(ver, "v3.3", 10, UDim2.new(0,0,0,0), UDim2.new(1,0,1,0), "BG", Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+local sub = text(title, "by Apip  " .. BUL .. "  " .. F2, 11, UDim2.new(0,50,0,24), UDim2.new(0,140,0,16))
+sub.TextTransparency = 0.4
 
 local function tbtn(t, x)
-    local b = new("TextButton", {Size = UDim2.new(0,26,0,26), Position = UDim2.new(1,x,0,7), Text = t, TextSize = 16,
+    local b = new("TextButton", {Size = UDim2.new(0,28,0,28), Position = UDim2.new(1,x,0.5,-14), Text = t, TextSize = 16,
         Font = Enum.Font.GothamBold, AutoButtonColor = false}, title)
     paint(b, {BackgroundColor3 = "BG", TextColor3 = "ACC"})
-    round(b, 6, "ACC", 1)
+    round(b, 8, "MUT", 1)
     return b
 end
-local minBtn, closeBtn = tbtn("\u{2013}", -62), tbtn("\u{D7}", -32)
+local minBtn, closeBtn = tbtn("\u{2013}", -70), tbtn("\u{D7}", -36)
 
 local content = new("Frame", {Position = UDim2.new(0,0,0,TITLE_H), Size = UDim2.new(1,0,1,-TITLE_H), BackgroundTransparency = 1, ClipsDescendants = true}, main)
--- Motif bunga (dekorasi transparan)
-text(content, F1, 100, UDim2.new(1,-110,1,-115), UDim2.new(0,100,0,100), "ACC", Enum.Font.GothamBold, Enum.TextXAlignment.Center).TextTransparency = 0.88
-text(content, F2, 70, UDim2.new(0,-15,0,-10), UDim2.new(0,80,0,80), "ACC", Enum.Font.GothamBold, Enum.TextXAlignment.Center).TextTransparency = 0.9
-text(content, F3 .. "  " .. F2 .. "  " .. F1 .. "  " .. F2 .. "  " .. F3, 13, UDim2.new(0,0,1,-22), UDim2.new(1,0,0,20), "ACC", Enum.Font.GothamBold, Enum.TextXAlignment.Center)
 
--- Tab horizontal + halaman
-local tabBar = new("Frame", {Position = UDim2.new(0,12,0,6), Size = UDim2.new(1,-24,0,28), BackgroundTransparency = 1}, content)
-new("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0,6), SortOrder = Enum.SortOrder.LayoutOrder}, tabBar)
-local pagesHolder = new("Frame", {Position = UDim2.new(0,12,0,42), Size = UDim2.new(1,-24,1,-66), BackgroundTransparency = 1}, content)
+-- Sidebar kiri (menu), konten kanan
+local side = new("Frame", {Position = UDim2.new(0,8,0,4), Size = UDim2.new(0,SIDE_W,1,-12), BorderSizePixel = 0}, content)
+paint(side, {BackgroundColor3 = "PNL"})
+round(side, 10, "MUT", 1)
+local navHolder = new("Frame", {Position = UDim2.new(0,6,0,6), Size = UDim2.new(1,-12,1,-58), BackgroundTransparency = 1}, side)
+new("UIListLayout", {Padding = UDim.new(0,4), SortOrder = Enum.SortOrder.LayoutOrder}, navHolder)
+-- profil di bawah sidebar
+local prof = new("Frame", {Position = UDim2.new(0,6,1,-46), Size = UDim2.new(1,-12,0,40), BorderSizePixel = 0}, side)
+paint(prof, {BackgroundColor3 = "BG"})
+round(prof, 8, "MUT", 1)
+text(prof, F2, 18, UDim2.new(0,6,0,0), UDim2.new(0,26,1,0), "ACC", Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+local pn = text(prof, lp.DisplayName, 12, UDim2.new(0,34,0,4), UDim2.new(1,-38,0,16), "TXT", Enum.Font.GothamBold)
+pn.TextTruncate = Enum.TextTruncate.AtEnd
+local pu = text(prof, "@" .. lp.Name, 10, UDim2.new(0,34,0,20), UDim2.new(1,-38,0,14))
+pu.TextTransparency = 0.45
+pu.TextTruncate = Enum.TextTruncate.AtEnd
 
-local pages, tabBtns = {}, {}
-local TABS = {"MOVE", "COMBAT", "SELF", "PLAYERS", "SERVER", "MISC", "SETTINGS"}
+local pagesHolder = new("Frame", {Position = UDim2.new(0,SIDE_W + 16,0,4), Size = UDim2.new(1,-(SIDE_W + 24),1,-12), BackgroundTransparency = 1}, content)
+
+local pages, tabBtns, tabBars = {}, {}, {}
+local TABS = {"MOVE", "COMBAT", "SELF", "PLAYERS", "SERVER", "ROBUX", "SETTINGS"}
+local TABLABEL = {MOVE = "Movement", COMBAT = "Combat", SELF = "Self", PLAYERS = "Players", SERVER = "Server", ROBUX = "Robux", SETTINGS = "Settings"}
 local curTab = "MOVE"
 local function showTab(name)
     curTab = name
     for n, pg in pairs(pages) do pg.Visible = (n == name) end
     for n, b in pairs(tabBtns) do
         local on = (n == name)
-        b.BackgroundColor3 = on and T.ACC or T.PNL
-        b.TextColor3 = on and T.BG or T.ACC
+        b.BackgroundTransparency = on and 0 or 1
+        b.BackgroundColor3 = T.BG
+        b.TextColor3 = on and T.ACC or T.TXT
+        tabBars[n].Visible = on
     end
 end
 for idx, name in ipairs(TABS) do
-    local b = new("TextButton", {Size = UDim2.new(1/#TABS, -(#TABS - 1) * 6 / #TABS, 1, 0), Text = name,
-        TextSize = 11, Font = Enum.Font.GothamBold, AutoButtonColor = false, LayoutOrder = idx}, tabBar)
-    round(b, 8, "ACC", 1)
-    tabBtns[name] = b
+    local b = new("TextButton", {Size = UDim2.new(1,0,0,32), Text = "      " .. TABLABEL[name], TextSize = 13,
+        Font = Enum.Font.GothamBold, AutoButtonColor = false, LayoutOrder = idx, TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0}, navHolder)
+    round(b, 8)
+    local bar = new("Frame", {Size = UDim2.new(0,3,0,18), Position = UDim2.new(0,3,0.5,-9), BorderSizePixel = 0, Visible = false}, b)
+    paint(bar, {BackgroundColor3 = "ACC"})
+    round(bar, 2)
+    tabBtns[name], tabBars[name] = b, bar
     local pg = new("ScrollingFrame", {Size = UDim2.new(1,0,1,0), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
         CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, Visible = false}, pagesHolder)
     reg(pg, "ScrollBarImageColor3", "ACC")
-    new("UIGridLayout", {CellSize = UDim2.new(0.5,-6,0,46), CellPadding = UDim2.new(0,8,0,8), SortOrder = Enum.SortOrder.LayoutOrder}, pg)
+    new("UIListLayout", {Padding = UDim.new(0,8), SortOrder = Enum.SortOrder.LayoutOrder}, pg)
+    new("UIPadding", {PaddingBottom = UDim.new(0,8)}, pg)
     pages[name] = pg
     b.MouseButton1Click:Connect(function() showTab(name) end)
 end
@@ -346,31 +374,47 @@ table.insert(refreshers, function() showTab(curTab) end)
 
 local order = 0
 local function nextOrder() order = order + 1 return order end
-local function cell(page)
-    local c = new("Frame", {BackgroundTransparency = 0.1, BorderSizePixel = 0, LayoutOrder = nextOrder()}, pages[page])
+local function cell(page, h)
+    local c = new("Frame", {Size = UDim2.new(1,-6,0,h or 46), BackgroundTransparency = 0.05, BorderSizePixel = 0, LayoutOrder = nextOrder()}, pages[page])
     paint(c, {BackgroundColor3 = "PNL"})
-    round(c, 8)
+    round(c, 10, "MUT", 1)
     return c
 end
+local function section(page, label)
+    local l = text(pages[page], label, 12, UDim2.new(0,0,0,0), UDim2.new(1,-6,0,18), "ACC", Enum.Font.GothamBold)
+    l.LayoutOrder = nextOrder()
+    return l
+end
+local function rowTitle(row, name, desc)
+    if desc then
+        text(row, name, 14, UDim2.new(0,14,0,6), UDim2.new(1,-84,0,20), "TXT", Enum.Font.GothamBold)
+        local d = text(row, desc, 11, UDim2.new(0,14,0,26), UDim2.new(1,-84,0,26))
+        d.TextTransparency = 0.45
+        d.TextWrapped = true
+        d.TextYAlignment = Enum.TextYAlignment.Top
+    else
+        text(row, name, 14, UDim2.new(0,14,0,0), UDim2.new(1,-84,1,0), "TXT", Enum.Font.GothamBold)
+    end
+end
 
-local function toggle(page, name, cb)
-    local row = cell(page)
-    text(row, name, 14, UDim2.new(0,12,0,0), UDim2.new(1,-70,1,0))
-    local track = new("TextButton", {Size = UDim2.new(0,42,0,22), Position = UDim2.new(1,-54,0.5,-11), Text = "", AutoButtonColor = false}, row)
-    round(track, 11)
-    local knob = new("Frame", {Size = UDim2.new(0,16,0,16), Position = UDim2.new(0,3,0.5,-8)}, track)
-    round(knob, 8)
+local function toggle(page, name, cb, desc)
+    local row = cell(page, desc and 58 or 46)
+    rowTitle(row, name, desc)
+    local track = new("TextButton", {Size = UDim2.new(0,44,0,24), Position = UDim2.new(1,-58,0.5,-12), Text = "", AutoButtonColor = false}, row)
+    round(track, 12)
+    local knob = new("Frame", {Size = UDim2.new(0,18,0,18), Position = UDim2.new(0,3,0.5,-9)}, track)
+    round(knob, 9)
     local on = false
     local function paintToggle()
         track.BackgroundColor3 = on and T.ACC or T.MUT
-        knob.BackgroundColor3 = T.BG
+        knob.BackgroundColor3 = on and T.BG or T.TXT
     end
     table.insert(refreshers, paintToggle)
     paintToggle()
     local function set(v)
         on = v
         TS:Create(track, TweenInfo.new(0.2), {BackgroundColor3 = on and T.ACC or T.MUT}):Play()
-        TS:Create(knob, TweenInfo.new(0.2), {Position = on and UDim2.new(1,-19,0.5,-8) or UDim2.new(0,3,0.5,-8)}):Play()
+        TS:Create(knob, TweenInfo.new(0.2), {Position = on and UDim2.new(1,-21,0.5,-9) or UDim2.new(0,3,0.5,-9), BackgroundColor3 = on and T.BG or T.TXT}):Play()
         cb(on)
     end
     track.MouseButton1Click:Connect(function() set(not on) end)
@@ -381,15 +425,18 @@ end
 local active, activePage
 local function slider(page, name, min, max, default, cb)
     local pg = pages[page]
-    local row = cell(page)
-    text(row, name, 13, UDim2.new(0,12,0,4), UDim2.new(0.5,0,0,20))
-    local val = text(row, tostring(default), 13, UDim2.new(0.5,0,0,4), UDim2.new(0.5,-12,0,20), "ACC", Enum.Font.GothamBold, Enum.TextXAlignment.Right)
-    local bar = new("Frame", {Position = UDim2.new(0,12,0,32), Size = UDim2.new(1,-24,0,8), BorderSizePixel = 0}, row)
+    local row = cell(page, 62)
+    text(row, name, 14, UDim2.new(0,14,0,6), UDim2.new(0.6,0,0,22), "TXT", Enum.Font.GothamBold)
+    local pill = new("Frame", {Size = UDim2.new(0,54,0,22), Position = UDim2.new(1,-68,0,6), BorderSizePixel = 0}, row)
+    paint(pill, {BackgroundColor3 = "BG"})
+    round(pill, 6)
+    local val = text(pill, tostring(default), 12, UDim2.new(0,0,0,0), UDim2.new(1,0,1,0), "ACC", Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+    local bar = new("Frame", {Position = UDim2.new(0,14,0,42), Size = UDim2.new(1,-28,0,6), BorderSizePixel = 0}, row)
     paint(bar, {BackgroundColor3 = "MUT"})
-    round(bar, 4)
+    round(bar, 3)
     local fill = new("Frame", {BorderSizePixel = 0}, bar)
     paint(fill, {BackgroundColor3 = "ACC"})
-    round(fill, 4)
+    round(fill, 3)
     local handle = new("Frame", {Size = UDim2.new(0,16,0,16), AnchorPoint = Vector2.new(0.5,0.5)}, bar)
     paint(handle, {BackgroundColor3 = "ACC"})
     round(handle, 8, "BG", 2)
@@ -413,10 +460,10 @@ local function slider(page, name, min, max, default, cb)
 end
 
 local function button(page, label, cb)
-    local b = new("TextButton", {BackgroundTransparency = 0.1, Text = label, TextSize = 14, Font = Enum.Font.GothamBold,
+    local b = new("TextButton", {Size = UDim2.new(1,-6,0,42), BackgroundTransparency = 0.05, Text = label, TextSize = 14, Font = Enum.Font.GothamBold,
         AutoButtonColor = false, BorderSizePixel = 0, LayoutOrder = nextOrder()}, pages[page])
     paint(b, {BackgroundColor3 = "PNL", TextColor3 = "ACC"})
-    round(b, 8, "ACC", 1)
+    round(b, 10, "ACC", 1)
     b.MouseButton1Click:Connect(function() cb(b) end)
     return b
 end
@@ -496,9 +543,10 @@ local function stopSpectate()
 end
 
 -- ===== Menu: MOVE =====
-toggle("MOVE", "Infinite Jump", function(v) S.Jump = v end)
-toggle("MOVE", "No Clip", function(v) S.Noclip = v if not v then restoreCollide() end end)
-toggle("MOVE", "Speed Modifier", function(v) S.Speed = v applySpeed() end)
+section("MOVE", "Character Movement")
+toggle("MOVE", "Infinite Jump", function(v) S.Jump = v end, "Lompat terus di udara.")
+toggle("MOVE", "No Clip", function(v) S.Noclip = v if not v then restoreCollide() end end, "Tembus tembok dan benda.")
+toggle("MOVE", "Speed Modifier", function(v) S.Speed = v applySpeed() end, "Jalan lebih cepat dari batas game.")
 slider("MOVE", "Walk Speed", 16, 200, S.Value, function(v) S.Value = v if S.Speed then applySpeed() end end)
 toggle("MOVE", "Jump Power", function(v) S.Jp = v applyJump(v) end)
 slider("MOVE", "Jump Value", 50, 350, S.JpVal, function(v) S.JpVal = v if S.Jp then applyJump(true) end end)
@@ -506,14 +554,14 @@ toggle("MOVE", "Fly", function(v)
     S.Fly = v
     upBtn.Visible, downBtn.Visible = v, v
     if v then startFly() else stopFly() end
-end)
+end, "Terbang bebas (tombol naik/turun di kanan).")
 slider("MOVE", "Fly Speed", 10, 200, S.FlySpeed, function(v) S.FlySpeed = v end)
 
 -- ===== Fitur: Input teks =====
 local function input(page, name, default, cb)
-    local row = cell(page)
-    text(row, name, 13, UDim2.new(0,12,0,0), UDim2.new(0.4,0,1,0))
-    local box = new("TextBox", {Size = UDim2.new(0.6,-24,0,30), Position = UDim2.new(0.4,12,0.5,-15), Text = default,
+    local row = cell(page, 52)
+    text(row, name, 14, UDim2.new(0,14,0,0), UDim2.new(0.4,0,1,0), "TXT", Enum.Font.GothamBold)
+    local box = new("TextBox", {Size = UDim2.new(0.6,-28,0,32), Position = UDim2.new(0.4,14,0.5,-16), Text = default,
         PlaceholderText = "...", ClearTextOnFocus = false, TextSize = 14, Font = Enum.Font.GothamBold, BorderSizePixel = 0}, row)
     paint(box, {BackgroundColor3 = "BG", TextColor3 = "ACC", PlaceholderColor3 = "MUT"})
     round(box, 6, "ACC", 1)
@@ -583,7 +631,8 @@ local rbOrig = setmetatable({}, {__mode = "k"})
 local rbWords = {"robux", "balance", "purchaseprompt", "currency", "productpurchase", "gamepass"}
 local function rbMatch(l)
     if not (l:IsA("TextLabel") or l:IsA("TextButton")) then return false end
-    if not l.Text:match("^%s*[R$%s]*[%d,%.]+[KMBkmb%+]?%s*$") then return false end
+    local lt = l.Text
+    if not (lt:match("^%s*R?%$?%s*[%d,%.]+[KMBkmb%+]?%s*$") or lt:lower():match("^%s*[%d,%.]+[KMBkmb%+]?%s*robux%s*$")) then return false end
     if l:IsDescendantOf(gui) then return false end
     local a, d = l.Parent, 0
     while a and a ~= game and d < 14 do
@@ -596,10 +645,10 @@ local function rbMatch(l)
     return false
 end
 local function rbValue(l)
-    local prefix = l.Text:match("^%s*(R%$%s*)") or ""
-    return prefix .. S.RbText
+    return (l.Text:gsub("[%d,%.]+[KMBkmb%+]?", S.RbText, 1))
 end
 local function rbScan()
+    local n = 0
     local cg = game:GetService("CoreGui")
     for _, l in ipairs(cg:GetDescendants()) do
         local want = rbOrig[l] and true or rbMatch(l)
@@ -609,8 +658,10 @@ local function rbScan()
                 if not rbOrig[l] then rbOrig[l] = l.Text end
                 l.Text = v
             end
+            n = n + 1
         end
     end
+    return n
 end
 local function rbRestore()
     for l, t in pairs(rbOrig) do
@@ -629,7 +680,8 @@ bind(RS.Heartbeat, function(dt)
 end)
 
 -- ===== Menu: COMBAT =====
-toggle("COMBAT", "Auto Aim", function(v) S.Aim = v aimCircle.Visible = v end)
+section("COMBAT", "Aimbot")
+toggle("COMBAT", "Auto Aim", function(v) S.Aim = v aimCircle.Visible = v end, "Kamera otomatis membidik musuh di dalam lingkaran.")
 slider("COMBAT", "Aim FOV", 50, 500, S.AimFov, function(v)
     S.AimFov = v
     aimCircle.Size = UDim2.new(0, v * 2, 0, v * 2)
@@ -639,10 +691,11 @@ button("COMBAT", "Target: Head", function(b)
     S.AimPart = (S.AimPart == "Head") and "Torso" or "Head"
     b.Text = "Target: " .. S.AimPart
 end)
+section("COMBAT", "Hitbox & Visual")
 toggle("COMBAT", "Hitbox", function(v)
     S.Hb = v
     if v then hbApply() else hbRestoreAll() end
-end)
+end, "Perbesar badan musuh agar mudah kena.")
 slider("COMBAT", "Hitbox Scale", 2, 30, S.HbSize, function(v)
     S.HbSize = v
     if S.Hb then hbApply() end
@@ -655,7 +708,8 @@ toggle("COMBAT", "Red Box", function(v)
     else
         boxClear()
     end
-end)
+end, "Kotak merah di sekitar musuh.")
+section("COMBAT", "Lainnya")
 local wbSet
 wbSet = toggle("COMBAT", "Wallbang", function(v)
     S.Wb = v
@@ -664,14 +718,15 @@ wbSet = toggle("COMBAT", "Wallbang", function(v)
         task.defer(function() if wbSet then wbSet(false) end end)
         warn("[ApipHub] Wallbang butuh executor dengan hookmetamethod (tidak didukung di sini)")
     end
-end)
-toggle("COMBAT", "Team Check", function(v) S.TeamCheck = v end)
-local wallSet = toggle("COMBAT", "Wall Check", function(v) S.WallCheck = v end)
+end, "Tembak tembus tembok (game dengan hit sisi client).")
+toggle("COMBAT", "Team Check", function(v) S.TeamCheck = v end, "Abaikan teman satu tim.")
+local wallSet = toggle("COMBAT", "Wall Check", function(v) S.WallCheck = v end, "Aim hanya ke musuh yang terlihat (matikan untuk Wallbang).")
 wallSet(true)
 
 -- ===== Menu: SELF =====
-toggle("SELF", "GodMode", function(v) S.God = v applyGod(v) end)
-toggle("SELF", "Anti AFK", function(v) S.Afk = v end)
+section("SELF", "Karakter")
+toggle("SELF", "GodMode", function(v) S.God = v applyGod(v) end, "Tidak bisa mati (hanya efektif di game tertentu).")
+toggle("SELF", "Anti AFK", function(v) S.Afk = v end, "Tidak dikeluarkan karena diam.")
 local fovInit = true
 slider("SELF", "FOV", 30, 120, S.Fov, function(v)
     S.Fov = v
@@ -752,18 +807,32 @@ button("SERVER", "Server Hop", function(b)
     end)
 end)
 
--- ===== Menu: MISC =====
-toggle("MISC", "Robux Config", function(v)
+-- ===== Menu: ROBUX =====
+section("ROBUX", "Robux Config (tampilan saja)")
+local rbStatus
+local function rbApply()
+    if not S.Rb then rbStatus.Text = "Status: mati" return end
+    local ok, n = pcall(rbScan)
+    rbStatus.Text = ok and ("Status: " .. tostring(n) .. " teks Robux diubah") or "Status: gagal membaca CoreGui"
+end
+toggle("ROBUX", "Aktifkan Robux Config", function(v)
     S.Rb = v
-    if v then pcall(rbScan) else rbRestore() end
-end)
-input("MISC", "Jumlah Robux", S.RbText, function(t, box)
+    if not v then rbRestore() end
+    if rbStatus then rbApply() end
+end, "Ubah angka Robux di jendela beli gamepass dan saldo.")
+input("ROBUX", "Jumlah Robux", S.RbText, function(t, box)
     t = t:gsub("[^%d,%.KMBkmb%+]", ""):sub(1, 12)
     if t == "" then t = "0" end
     S.RbText = t
     box.Text = t
-    if S.Rb then pcall(rbScan) end
+    rbApply()
 end)
+button("ROBUX", "Terapkan Sekarang", function() rbApply() end)
+local stCell = cell("ROBUX", 40)
+rbStatus = text(stCell, "Status: mati", 12, UDim2.new(0,14,0,0), UDim2.new(1,-28,1,0), "ACC", Enum.Font.GothamBold)
+local noteCell = cell("ROBUX", 62)
+local nt = text(noteCell, "Hanya mengubah tulisan di layarmu. Saldo asli tidak berubah dan pembelian tetap butuh Robux sungguhan. Buka jendela beli dulu, lalu tekan Terapkan Sekarang.", 11, UDim2.new(0,14,0,4), UDim2.new(1,-28,1,-8))
+nt.TextWrapped, nt.TextYAlignment, nt.TextTransparency = true, Enum.TextYAlignment.Top, 0.4
 
 -- ===== Menu: SETTINGS (tema) =====
 local themeBtns = {}
